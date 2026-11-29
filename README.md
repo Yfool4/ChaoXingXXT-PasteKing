@@ -3,14 +3,14 @@
 
 ## 一、工具效果
 
-1. 展开：
-![工具效果](Picture/效果1.png)
+### 1. 展开：
+### ![工具效果](Picture/效果1.png)
 
-2. 缩小：
-![工具效果](Picture/效果2.png)
+### 2. 缩小：
+### ![工具效果](Picture/效果2.png)
 
-3. 隐藏：
-![工具效果](Picture/效果3.png)
+### 3. 隐藏：
+### ![工具效果](Picture/效果3.png)
 
 ## 二、实现原理
 监听并阻止`paste`事件，将文本拆成单字逐个派发 `keydown` / `keypress` / `keyup`，用 `execCommand('insertText')` 写入，最后补发 `input` / `change` 事件，从而实现模拟用户键入
@@ -29,5 +29,5 @@
 1. 浏览器登录你学习通，打开作业界面，按下F12或Ctrl+Shift+J
 2. 找到“源代码”选项，点击；找到“片段”选项，点击
 3. 添加一个新片段，把“复制我.txt”粘贴进去，并Ctrl+Enter运行即可
-![片段](Picture/片段.png)
+### ![片段](Picture/片段.png)
 
