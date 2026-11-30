@@ -9,8 +9,6 @@
     highlight: true
   };
 
-  const LS_KEY = "__dsh_last_text__";
-
   const tag = "%c[粘贴王]";
   const stl = "color:#fff;background:#0a84ff;padding:1px 5px;border-radius:3px";
   const log = (...a) => console.log(tag, stl, ...a);
@@ -286,7 +284,6 @@
 
     const $ = (s) => root.querySelector(s);
     const p = $(".p"), ball = $(".ball"), ta = $("textarea"), cnt = $(".c"), msg = $(".m"), go = $("button.go");
-    const LS_TEXT = "__dsh_last_text__";
     const LS_POS = "__pasteking_pos__";
     let msgTimer = 0;
 
@@ -337,8 +334,7 @@
       if (!on && host.style.left) { const r = p.getBoundingClientRect(); setPos(r.left, r.top); }
     });
 
-    try { const last = localStorage.getItem(LS_TEXT); if (last) ta.value = last; } catch (e) {}
-
+    // 不再回填上次文本：面板每次打开都是空的（文本只在本页内存里）
     refresh();
     ta.addEventListener("input", refresh);
     ta.addEventListener("paste", () => setTimeout(refresh, 0));
@@ -396,7 +392,6 @@
       try {
         const r = await run(text);
         if (r.ok) {
-          try { localStorage.setItem(LS_TEXT, text); } catch (e) {}
           showMsg("s", "✅ 已填入 " + r.chars + " 字，请通读一遍再手动点【提交】", true);
         } else {
           showMsg("e", "⚠️ " + r.msg + (r.frames ? "（iframe: " + r.frames.join(" ") + "）" : ""));
@@ -438,6 +433,9 @@
       const r = p.getBoundingClientRect();
       setPos(r.left, r.top);
     });
+
+    // 默认收起到右下角小球，点一下才展开；每次打开/刷新页面都从小球开始
+    closePanel();
 
     document.documentElement.appendChild(host);
     try {

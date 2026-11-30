@@ -9,8 +9,6 @@
     highlight: true
   };
 
-  const LS_KEY = "__dsh_last_text__";
-
   const tag = "%c[填字]";
   const stl = "color:#fff;background:#0a84ff;padding:1px 5px;border-radius:3px";
   const log = (...a) => console.log(tag, stl, ...a);
@@ -251,10 +249,6 @@
     const $ = (s) => root.querySelector(s);
     const ta = $("textarea"), cnt = $(".c"), msg = $(".m"), go = $("button.go");
 
-    try {
-      const last = localStorage.getItem(LS_KEY);
-      if (last) { ta.value = last; }
-    } catch (e) {}
     const refresh = () => { cnt.textContent = ta.value.replace(/\s/g, "").length + " 字"; };
     refresh();
     ta.addEventListener("input", refresh);
@@ -267,7 +261,6 @@
       const r = await run(text);
       go.disabled = false;
       if (r.ok) {
-        try { localStorage.setItem(LS_KEY, text); } catch (e) {}
         msg.className = "m s";
         msg.textContent = "✅ 已填入 " + r.chars + " 字。请自己通读一遍，再手动点【提交】。";
       } else {
