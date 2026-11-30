@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "粘贴王",
+  "version": "1.1.0",
+  "description": "绕过学习通禁止粘贴的限制：把文字粘到右下角面板，点一下「填入」，用模拟输入写进答题框。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "粘贴王：打开学习通答题页后，右下角出现面板"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.chaoxing.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
