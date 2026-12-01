@@ -31,3 +31,5 @@
 3. 添加一个新片段，把“复制我.txt”粘贴进去，并Ctrl+Enter运行即可
 ### ![片段](Picture/片段.png)
 
+## License
+### MIT @ Yfool4
